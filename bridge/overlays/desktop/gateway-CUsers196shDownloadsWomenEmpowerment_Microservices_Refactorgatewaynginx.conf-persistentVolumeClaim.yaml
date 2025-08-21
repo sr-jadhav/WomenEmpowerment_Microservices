@@ -1,0 +1,9 @@
+#! gateway-C:\Users\196sh\Downloads\WomenEmpowerment_Microservices_Refactor\gateway\nginx.conf-persistentVolumeClaim.yaml
+# Generated code, do not edit
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+    name: gateway-c--users-196sh-downloads-womenempowerment-microservices-refactor-gateway-nginx-conf
+    namespace: womenempowerment-microservices-refactor
+spec:
+    storageClassName: "hostpath" # see docker/desktop-storage-provisioner

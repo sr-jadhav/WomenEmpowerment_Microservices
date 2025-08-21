@@ -1,0 +1,37 @@
+#! collab-service-deployment.yaml
+# Generated code, do not edit
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+    name: collab-service
+    namespace: womenempowerment-microservices-refactor
+    labels:
+        com.docker.compose.project: womenempowerment_microservices_refactor
+        com.docker.compose.service: collab-service
+spec:
+    replicas: 1
+    selector:
+        matchLabels:
+            com.docker.compose.project: womenempowerment_microservices_refactor
+            com.docker.compose.service: collab-service
+    strategy:
+        type: Recreate
+    template:
+        metadata:
+            labels:
+                com.docker.compose.project: womenempowerment_microservices_refactor
+                com.docker.compose.service: collab-service
+                com.docker.compose.network.default: "true"
+        spec:
+            containers:
+                - name: collab-service
+                  image: womenempowerment_microservices_refactor-collab-service
+                  imagePullPolicy: IfNotPresent
+                  env:
+                    - name: DATABASE_URL
+                      value: "sqlite:///./collab.db"
+                    - name: JWT_SECRET
+                      value: "devsecretpleasechange"
+                  ports:
+                    - name: collab-ser-8005
+                      containerPort: 8005

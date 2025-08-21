@@ -1,0 +1,18 @@
+#! gateway-C:\Users\196sh\Downloads\WomenEmpowerment_Microservices_Refactor\gateway\nginx.conf-persistentVolumeClaim.yaml
+# Generated code, do not edit
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+    name: gateway-c--users-196sh-downloads-womenempowerment-microservices-refactor-gateway-nginx-conf
+    namespace: womenempowerment-microservices-refactor
+    labels:
+        com.docker.compose.service: gateway
+        com.docker.compose.volume: C:\Users\196sh\Downloads\WomenEmpowerment_Microservices_Refactor\gateway\nginx.conf
+spec:
+    accessModes:
+        # TODO would need to check which services use this volume
+        - ReadOnlyMany
+    volumeMode: Filesystem
+    resources:
+        requests:
+            storage: 100Mi

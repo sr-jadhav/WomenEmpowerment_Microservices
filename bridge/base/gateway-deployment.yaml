@@ -1,0 +1,41 @@
+#! gateway-deployment.yaml
+# Generated code, do not edit
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+    name: gateway
+    namespace: womenempowerment-microservices-refactor
+    labels:
+        com.docker.compose.project: womenempowerment_microservices_refactor
+        com.docker.compose.service: gateway
+spec:
+    replicas: 1
+    selector:
+        matchLabels:
+            com.docker.compose.project: womenempowerment_microservices_refactor
+            com.docker.compose.service: gateway
+    strategy:
+        type: Recreate
+    template:
+        metadata:
+            labels:
+                com.docker.compose.project: womenempowerment_microservices_refactor
+                com.docker.compose.service: gateway
+                com.docker.compose.network.default: "true"
+        spec:
+            containers:
+                - name: gateway
+                  image: nginx:1.27-alpine
+                  imagePullPolicy: IfNotPresent
+                  ports:
+                    - name: gateway-80
+                      containerPort: 80
+                  volumeMounts:
+                    - name: etc-nginx-nginx-conf
+                      mountPath: /etc/nginx/nginx.conf
+                      readOnly: true
+            volumes:
+                - name: etc-nginx-nginx-conf
+                  hostPath:
+                    path: C:\Users\196sh\Downloads\WomenEmpowerment_Microservices_Refactor\gateway\nginx.conf
+                  readOnly: true

@@ -1,0 +1,21 @@
+#! collab-service-service.yaml
+# Generated code, do not edit
+apiVersion: v1
+kind: Service
+metadata:
+    name: collab-service-published
+    namespace: womenempowerment-microservices-refactor
+    labels:
+        com.docker.compose.project: womenempowerment_microservices_refactor
+        com.docker.compose.service: collab-service
+spec:
+    selector:
+        com.docker.compose.project: womenempowerment_microservices_refactor
+        com.docker.compose.service: collab-service
+    ports:
+        - name: collab-ser-8005
+          port: 8005
+          protocol: TCP
+          targetPort: collab-ser-8005
+
+# check if there is at least one published port

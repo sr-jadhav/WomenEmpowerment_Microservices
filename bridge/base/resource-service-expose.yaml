@@ -1,0 +1,18 @@
+#! resource-service-expose.yaml
+# Generated code, do not edit
+apiVersion: v1
+kind: Service
+metadata:
+    name: resource-service
+    namespace: womenempowerment-microservices-refactor
+    labels:
+        com.docker.compose.project: womenempowerment_microservices_refactor
+        com.docker.compose.service: resource-service
+spec:
+    selector:
+        com.docker.compose.project: womenempowerment_microservices_refactor
+        com.docker.compose.service: resource-service
+    ports:
+        - name: resource-s-8004
+          port: 8004
+          targetPort: resource-s-8004

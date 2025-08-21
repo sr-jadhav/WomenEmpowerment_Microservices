@@ -1,0 +1,37 @@
+#! ngo-service-deployment.yaml
+# Generated code, do not edit
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+    name: ngo-service
+    namespace: womenempowerment-microservices-refactor
+    labels:
+        com.docker.compose.project: womenempowerment_microservices_refactor
+        com.docker.compose.service: ngo-service
+spec:
+    replicas: 1
+    selector:
+        matchLabels:
+            com.docker.compose.project: womenempowerment_microservices_refactor
+            com.docker.compose.service: ngo-service
+    strategy:
+        type: Recreate
+    template:
+        metadata:
+            labels:
+                com.docker.compose.project: womenempowerment_microservices_refactor
+                com.docker.compose.service: ngo-service
+                com.docker.compose.network.default: "true"
+        spec:
+            containers:
+                - name: ngo-service
+                  image: womenempowerment_microservices_refactor-ngo-service
+                  imagePullPolicy: IfNotPresent
+                  env:
+                    - name: DATABASE_URL
+                      value: "sqlite:///./ngo.db"
+                    - name: JWT_SECRET
+                      value: "devsecretpleasechange"
+                  ports:
+                    - name: ngo-servic-8002
+                      containerPort: 8002

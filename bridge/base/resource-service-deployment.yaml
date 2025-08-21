@@ -1,0 +1,37 @@
+#! resource-service-deployment.yaml
+# Generated code, do not edit
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+    name: resource-service
+    namespace: womenempowerment-microservices-refactor
+    labels:
+        com.docker.compose.project: womenempowerment_microservices_refactor
+        com.docker.compose.service: resource-service
+spec:
+    replicas: 1
+    selector:
+        matchLabels:
+            com.docker.compose.project: womenempowerment_microservices_refactor
+            com.docker.compose.service: resource-service
+    strategy:
+        type: Recreate
+    template:
+        metadata:
+            labels:
+                com.docker.compose.project: womenempowerment_microservices_refactor
+                com.docker.compose.service: resource-service
+                com.docker.compose.network.default: "true"
+        spec:
+            containers:
+                - name: resource-service
+                  image: womenempowerment_microservices_refactor-resource-service
+                  imagePullPolicy: IfNotPresent
+                  env:
+                    - name: DATABASE_URL
+                      value: "sqlite:///./resource.db"
+                    - name: JWT_SECRET
+                      value: "devsecretpleasechange"
+                  ports:
+                    - name: resource-s-8004
+                      containerPort: 8004

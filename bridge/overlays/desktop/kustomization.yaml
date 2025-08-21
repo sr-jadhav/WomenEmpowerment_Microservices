@@ -1,0 +1,14 @@
+#! kustomization.yaml
+# Generated code, do not edit
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+    - ../../base
+patches:
+    - path: auth-service-service.yaml
+    - path: collab-service-service.yaml
+    - path: gateway-C:\Users\196sh\Downloads\WomenEmpowerment_Microservices_Refactor\gateway\nginx.conf-persistentVolumeClaim.yaml
+    - path: gateway-service.yaml
+    - path: ngo-service-service.yaml
+    - path: project-service-service.yaml
+    - path: resource-service-service.yaml

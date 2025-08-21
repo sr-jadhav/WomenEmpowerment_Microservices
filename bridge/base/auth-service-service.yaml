@@ -1,0 +1,23 @@
+# check if there is at least one published port
+
+#! auth-service-service.yaml
+# Generated code, do not edit
+apiVersion: v1
+kind: Service
+metadata:
+    name: auth-service-published
+    namespace: womenempowerment-microservices-refactor
+    labels:
+        com.docker.compose.project: womenempowerment_microservices_refactor
+        com.docker.compose.service: auth-service
+spec:
+    selector:
+        com.docker.compose.project: womenempowerment_microservices_refactor
+        com.docker.compose.service: auth-service
+    ports:
+        - name: auth-servi-8001
+          port: 8001
+          protocol: TCP
+          targetPort: auth-servi-8000
+
+# check if there is at least one published port

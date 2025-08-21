@@ -1,0 +1,54 @@
+
+services:
+  gateway:
+    image: nginx:1.27-alpine
+    volumes:
+      - ./gateway/nginx.conf:/etc/nginx/nginx.conf:ro
+    ports:
+      - "8080:80"
+    depends_on:
+      - auth-service
+      - ngo-service
+      - project-service
+      - resource-service
+      - collab-service
+
+  auth-service:
+    build: ./services/auth-service
+    environment:
+      - JWT_SECRET=devsecretpleasechange
+      - DATABASE_URL=sqlite:///./auth.db
+    ports:
+      - "8001:8000"
+
+  ngo-service:
+    build: ./services/ngo-service
+    environment:
+      - JWT_SECRET=devsecretpleasechange
+      - DATABASE_URL=sqlite:///./ngo.db
+    ports:
+      - "8002:8002"
+
+  project-service:
+    build: ./services/project-service
+    environment:
+      - JWT_SECRET=devsecretpleasechange
+      - DATABASE_URL=sqlite:///./project.db
+    ports:
+      - "8003:8003"
+
+  resource-service:
+    build: ./services/resource-service
+    environment:
+      - JWT_SECRET=devsecretpleasechange
+      - DATABASE_URL=sqlite:///./resource.db
+    ports:
+      - "8004:8004"
+
+  collab-service:
+    build: ./services/collab-service
+    environment:
+      - JWT_SECRET=devsecretpleasechange
+      - DATABASE_URL=sqlite:///./collab.db
+    ports:
+      - "8005:8005"

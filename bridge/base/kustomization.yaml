@@ -1,0 +1,26 @@
+#! kustomization.yaml
+# Generated code, do not edit
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+    - 0-womenempowerment-microservices-refactor-namespace.yaml
+    - auth-service-deployment.yaml
+    - auth-service-expose.yaml
+    - auth-service-service.yaml
+    - collab-service-deployment.yaml
+    - collab-service-expose.yaml
+    - collab-service-service.yaml
+    - default-network-policy.yaml
+    - gateway-C:\Users\196sh\Downloads\WomenEmpowerment_Microservices_Refactor\gateway\nginx.conf-persistentVolumeClaim.yaml
+    - gateway-deployment.yaml
+    - gateway-expose.yaml
+    - gateway-service.yaml
+    - ngo-service-deployment.yaml
+    - ngo-service-expose.yaml
+    - ngo-service-service.yaml
+    - project-service-deployment.yaml
+    - project-service-expose.yaml
+    - project-service-service.yaml
+    - resource-service-deployment.yaml
+    - resource-service-expose.yaml
+    - resource-service-service.yaml
